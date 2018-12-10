@@ -44,11 +44,3 @@ docker run -p 5555:5555 -v config:/home/superset/config/ abhioncbr/docker-supers
 * Centralised Superset metadata database.
 
 I found setting up a Superset as Docker container is quite easy and can be used for different environments. You can explore Superset in a similar fashion.
-
-
-
-  
-
-    
-
-
