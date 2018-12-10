@@ -1,5 +1,3 @@
-# Apache Superset in the production environment
-
 Visualising data helps in building a much deeper understanding of the data and fastens analytics around the data. There are several mature paid products available in the market. Recently, I explored an open-source product name [Apache-Superset](https://superset.incubator.apache.org/) which I found a very upbeat product in this space. Some prominent features of Superset are:
 
 * A rich set of data visualisations
