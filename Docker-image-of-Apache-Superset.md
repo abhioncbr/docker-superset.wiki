@@ -27,10 +27,10 @@ I started working on Superset with the perspective of running it in a completely
 - Superset all components, i.e., web application, celery worker, celery flower UI can run in the same container or different containers.
 - All database plugins and packages are installed by default.
 - Container first runs sets required Superset metadata database along with sample data and the Fabmanager user account with credentials `username: admin & password: admin`.
-- Apart of packaged Superset config file in a container image, custom config file i.e [superset_config.py](config/superset_config.py) can be mounted to the container. **No need to rebuild image for changing configurations.** 
+- Apart of packaged Superset config file in a container image, custom config file i.e [superset_config.py](https://github.com/abhioncbr/docker-superset/blob/master/config/superset_config.py) can be mounted to the container. **No need to rebuild image for changing configurations.** 
 - The default configuration uses MySQL as a Superset metadata database and Redis as a cache & celery broker which can be easily replaceable.
 - Starting the container using `docker-compose` will start three containers. `mysql5.7` as the metadata database, `redis3.4` as a cache & celery broker and Superset container.
-    * Expects multiple environment variables defined in [docker-compose.yml](docker-files/docker-compose.yml) file. Default environment variables are present in the file [`.env`](docker-files/.env). 
+    * Expects multiple environment variables defined in [docker-compose.yml](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/docker-compose.yml) file. Default environment variables are present in the file [`.env`](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/.env). 
     * Default environment variables can be overridden either by editing a `.env` file or passing through commands like `SUPERSET_ENV`.
     * Permissible value of `SUPERSET_ENV` can be either `local` or `prod`.
     * In `local` mode one celery worker and Superset flask-based superset web application run.
