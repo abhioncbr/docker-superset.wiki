@@ -41,16 +41,16 @@ I started working on Superset with the perspective of running it in a completely
 
 ## How to run 
 * First, copy [superset_config.py](https://github.com/abhioncbr/docker-superset/blob/master/config/superset_config.py), [docker-compose.yml](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/docker-compose.yml), and [.env](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/.env) files in your execution environment. Please follow the directory structure like below
-```
-docker-superset
-   |__config
-   |    |__superset_config.py
-   |
-   |__docker-files
-   |    |__docker-compose.yml
-   |    |__.env   
-```  
-- Run container using `docker-compose`:
+  ```
+    docker-superset
+       |__config
+       |    |__superset_config.py
+       |
+       |__docker-files
+       |    |__docker-compose.yml
+       |    |__.env   
+  ```  
+- Runing a container using `docker-compose` command:
    * Starting a Superset image as a `superset` container in a **local** mode:
     ```shell
        cd docker-superset/docker-files/ && docker-compose up -d
@@ -60,3 +60,17 @@ docker-superset
     ```shell
       cd docker-superset/docker-files/ && SUPERSET_ENV=prod SUPERSET_VERSION=<version-tag> docker-compose up -d
      ```     
+- Runing a container using `docker run` command:    
+   * starting a superset image as a `server` container:
+   ```shell
+     cd docker-superset && docker run -p 8088:8088 -v config:/home/superset/config/ abhioncbr/docker-superset:<version-tag> cluster server <superset_metadata_db_url> <redis_url>
+    ```        
+   * starting a superset image as a `worker` container:
+   ```shell
+     cd docker-superset && docker run -p 5555:5555 -v config:/home/superset/config/ abhioncbr/docker-superset:<version-tag> cluster worker <superset_metadata_db_url> <redis_url>
+   ``` 
+- **Note**: There is no need of building an image, if you are not making changes in the image. you can pull image from [dockerHub](https://cloud.docker.com/u/abhioncbr/repository/docker/abhioncbr/docker-superset) using below command
+   ```shell
+     docker pull abhioncbr/docker-superset:<version-tag>
+   ```
+  where, <version-tag> can be any [superset-version](https://cloud.docker.com/repository/docker/abhioncbr/docker-superset/tags) or **latest**.
