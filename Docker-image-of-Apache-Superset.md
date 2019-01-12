@@ -18,6 +18,24 @@ There are multiple active repositories and images of Superset available over Git
 * Another [repo](https://github.com/tylerFowler/docker-superset) maintained [Tyler Fowler](https://github.com/tylerFowler)
 * And recently published by [me](https://github.com/abhioncbr/docker-superset)
 
-Why so many repositories? Are they different? Aren't they suppose to be the same and provide the same functionality, i.e., packaging the Superset and, it's dependencies. Yes, they should be identical, but there are multiple different ways and mode to start the Superset, an image should be generic for handling all mode and commands which is not the case, and that's why there are multiple repositories.
+Why so many repositories? Are they different? Aren't they suppose to be the same and provide the same functionality, i.e., packaging the Superset and, it's dependencies. Yes, they should be identical, but there are multiple different ways and mode to start the Superset, an image should be generic for handling all method and commands which is not the case, and that's why there are multiple repositories.
 
-I started working on Superset with the perspective of running it in a completely distributed manner so that hundreds or thousands of users can access the Superset concurrently. In starting, I was exploring the 
+I started working on Superset with the perspective of running it in a completely distributed manner so that hundreds or thousands of users can access the Superset concurrently. In the beginning, I was exploring the Apache Superset code but realized that several changes are required to run Superset multiple containers for a distributed architecture and that's why I decided to have a separate repository.
+
+## Features of the Docker image of Superset
+- Multiple ways to start the container, i.e., either by using `docker-compose` or by using `docker run` command.
+- Superset all components, i.e., web application, celery worker, celery flower UI can run in the same container or different containers.
+- All database plugins and packages are installed by default.
+- Container first runs sets required Superset metadata database along with sample data and the Fabmanager user account with credentials `username: admin & password: admin`.
+- Apart of packaged Superset config file in a container image, custom config file i.e [superset_config.py](config/superset_config.py) can be mounted to the container. **No need to rebuild image for changing configurations.** 
+- The default configuration uses MySQL as a Superset metadata database and Redis as a cache & celery broker which can be easily replaceable.
+- Starting the container using `docker-compose` will start three containers. `mysql5.7` as the metadata database, `redis3.4` as a cache & celery broker and Superset container.
+    * Expects multiple environment variables defined in [docker-compose.yml](docker-files/docker-compose.yml) file. Default environment variables are present in the file [`.env`](docker-files/.env). 
+    * Default environment variables can be overridden either by editing a `.env` file or passing through commands like `SUPERSET_ENV`.
+    * Permissible value of `SUPERSET_ENV` can be either `local` or `prod`.
+    * In `local` mode one celery worker and Superset flask-based superset web application run.
+    * In `prod` mode two celery workers and Gunicorn based Superset web application run.
+ - Starting container using `docker run` can be a used for a complete distributed setup, requires metadata database & Redis URL for starting the container.
+    * Single or multiple server(using load balancer) container can be spawned. In the server, Gunicorn based superset web application runs. 
+    * Multiple celery workers container running on same or different machines. In worker, celery worker & flower UI runs. 
+
