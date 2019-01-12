@@ -50,4 +50,13 @@ docker-superset
    |    |__docker-compose.yml
    |    |__.env   
 ```  
-     
+- Run container using `docker-compose`:
+   * Starting a Superset image as a `superset` container in a **local** mode:
+    ```shell
+       cd docker-superset/docker-files/ && docker-compose up -d
+     ``` 
+      
+   * Starting a Superset image as a `superset` container in a **prod** mode:
+    ```shell
+      cd docker-superset/docker-files/ && SUPERSET_ENV=prod SUPERSET_VERSION=<version-tag> docker-compose up -d
+     ```     
