@@ -27,7 +27,7 @@ I started working on Superset with the perspective of running it in a completely
 - Superset all components, i.e., web application, celery worker, celery flower UI can run in the same container or different containers.
 - All database plugins and packages are installed by default.
 - Container first runs sets required Superset metadata database along with sample data and the Fabmanager user account with credentials `username: admin & password: admin`.
-- Apart of packaged Superset config file in a container image, custom config file i.e [superset_config.py](https://github.com/abhioncbr/docker-superset/blob/master/config/superset_config.py) can be mounted to the container. **No need to rebuild image for changing configurations.** 
+- Apart of the packaged Superset config file in a container image, custom config file i.e. [superset_config.py](https://github.com/abhioncbr/docker-superset/blob/master/config/superset_config.py) can be mounted to the container. **No need to rebuild image for changing configurations.** 
 - The default configuration uses MySQL as a Superset metadata database and Redis as a cache & celery broker which can be easily replaceable.
 - Starting the container using `docker-compose` will start three containers. `mysql5.7` as the metadata database, `redis3.4` as a cache & celery broker and Superset container.
     * Expects multiple environment variables defined in [docker-compose.yml](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/docker-compose.yml) file. Default environment variables are present in the file [`.env`](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/.env). 
@@ -39,3 +39,15 @@ I started working on Superset with the perspective of running it in a completely
     * Single or multiple server(using load balancer) container can be spawned. In the server, Gunicorn based superset web application runs. 
     * Multiple celery workers container running on same or different machines. In worker, celery worker & flower UI runs. 
 
+## How to run 
+* First, copy [superset_config.py](https://github.com/abhioncbr/docker-superset/blob/master/config/superset_config.py), [docker-compose.yml](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/docker-compose.yml), and [.env](https://github.com/abhioncbr/docker-superset/blob/master/docker-files/.env) files in your execution environment. Please follow the directory structure like below
+```
+docker-superset
+   |__config
+   |    |__superset_config.py
+   |
+   |__docker-files
+   |    |__docker-compose.yml
+   |    |__.env   
+```  
+     
