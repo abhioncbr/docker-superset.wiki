@@ -69,8 +69,15 @@ I started working on Superset with the perspective of running it in a completely
    ```shell
      cd docker-superset && docker run -p 5555:5555 -v config:/home/superset/config/ abhioncbr/docker-superset:<version-tag> cluster worker <superset_metadata_db_url> <redis_url>
    ``` 
-- **Note**: There is no need of building an image, if you are not making changes in the image. you can pull image from [dockerHub](https://cloud.docker.com/u/abhioncbr/repository/docker/abhioncbr/docker-superset) using below command
+- **Note**: There is **no** need of building an image, if you are **not** making changes in the image. you can pull image from [dockerHub](https://cloud.docker.com/u/abhioncbr/repository/docker/abhioncbr/docker-superset) using below command
    ```shell
      docker pull abhioncbr/docker-superset:<version-tag>
    ```
   where, <version-tag> can be any [superset-version](https://cloud.docker.com/repository/docker/abhioncbr/docker-superset/tags) or **latest**.
+
+## Extending Superset Docker image
+- No changes are required for adding new environment variables, for e.g, for BigQuery connection with Superset `GOOGLE_APPLICATION_CREDENTIALS` which can be easily provided through a `docker-compose.yml` file or passing through command.
+- Also, changes done `superset_config.py` fileis easily refectable in to conatiner by mounting the config file into the container.
+- For any further changes, or bug, please contact [me](https://github.com/abhioncbr) or contribute in to the repository. 
+
+**Happy Superset Exploration!!!**
